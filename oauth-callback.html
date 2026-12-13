@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAuth Authorization Callback — ThreadCraft Curation Assistant</title>
+  <meta name="description" content="Static HTTPS OAuth redirect endpoint for ThreadCraft Curation Assistant Meta Threads authorization.">
+  <link rel="canonical" href="https://fazilbasri11.github.io/threads-curation-pages/oauth-callback.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/favicon.png" alt="ThreadCraft Curation Assistant icon" width="36" height="36">
+        <span>ThreadCraft Curation Assistant</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="data-deletion.html">Data Deletion</a>
+        <a href="oauth-callback.html" aria-current="page">OAuth Callback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="section-card prose">
+      <p class="hero-kicker">Meta Threads OAuth 2.0 Redirect URI</p>
+      <h1>OAuth Authorization Callback</h1>
+
+      <div id="oauth-ready-panel">
+        <p><span class="status-badge">Endpoint Active &middot; HTTP 200 HTTPS</span></p>
+        <p>
+          This static HTTPS endpoint receives authorization redirects from the official Meta Threads Authorization Window for <strong>ThreadCraft Curation Assistant</strong>. All query parameters remain strictly inside your browser session and are never transmitted to any third-party analytics server.
+        </p>
+        <div class="callout">
+          <p class="callout-title">Configured Redirect URI</p>
+          <p><code>https://fazilbasri11.github.io/threads-curation-pages/oauth-callback.html</code></p>
+        </div>
+      </div>
+
+      <div id="oauth-code-panel" style="display: none;">
+        <p><span class="status-badge">Authorization Code Received</span></p>
+        <p>
+          Copy your one-time Threads authorization code below (valid for 1 hour) and exchange it privately for a user access token via Meta's official <code>POST https://graph.threads.net/oauth/access_token</code> endpoint.
+        </p>
+        <div class="code-box">
+          <label for="oauth-code-field" class="mono" style="font-size: 0.85rem; color: var(--muted); width: 100%;">Authorization Code (trailing <code>#_</code> stripped automatically):</label>
+          <input id="oauth-code-field" class="code-input" type="text" readonly aria-label="OAuth authorization code">
+          <button id="copy-code-btn" class="btn btn-primary" type="button">Copy Code</button>
+        </div>
+        <p id="oauth-state-row" style="display: none;">
+          State parameter: <code id="oauth-state-value"></code>
+        </p>
+        <p id="copy-feedback" style="color: var(--green); font-weight: 600; min-height: 1.4em; margin-bottom: 0;"></p>
+      </div>
+
+      <div id="oauth-error-panel" class="callout" style="display: none;">
+        <p class="callout-title"><span class="status-badge warn">Authorization Declined or Error</span></p>
+        <p>
+          Error: <code id="oauth-error-code"></code><br>
+          Description: <span id="oauth-error-desc"></span>
+        </p>
+      </div>
+
+      <p style="margin-top: 24px;">
+        <a class="btn btn-secondary" href="index.html">Back to Overview</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ThreadCraft Curation Assistant &middot; Operated by Fazil Basri (<code>@Fazilbasri11</code>)</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="data-deletion.html">Data Deletion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawCode = (params.get("code") || "").trim();
+      var stateVal = (params.get("state") || "").trim();
+      var errCode = (params.get("error") || "").trim();
+      var errDesc = (params.get("error_description") || params.get("error_reason") || "").trim();
+
+      var readyPanel = document.getElementById("oauth-ready-panel");
+      var codePanel = document.getElementById("oauth-code-panel");
+      var errorPanel = document.getElementById("oauth-error-panel");
+
+      if (errCode) {
+        readyPanel.style.display = "none";
+        errorPanel.style.display = "block";
+        document.getElementById("oauth-error-code").textContent = errCode;
+        document.getElementById("oauth-error-desc").textContent = errDesc || "Authorization was canceled or denied.";
+        return;
+      }
+
+      if (rawCode) {
+        var cleanCode = rawCode.replace(/#_$/, "");
+        if (window.location.hash === "#_" && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        readyPanel.style.display = "none";
+        codePanel.style.display = "block";
+        var input = document.getElementById("oauth-code-field");
+        input.value = cleanCode;
+
+        if (stateVal) {
+          document.getElementById("oauth-state-row").style.display = "block";
+          document.getElementById("oauth-state-value").textContent = stateVal;
+        }
+
+        var copyBtn = document.getElementById("copy-code-btn");
+        var feedback = document.getElementById("copy-feedback");
+        copyBtn.addEventListener("click", function () {
+          input.select();
+          input.setSelectionRange(0, input.value.length);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(input.value).then(function () {
+              feedback.textContent = "Authorization code copied to clipboard.";
+            }).catch(function () {
+              document.execCommand("copy");
+              feedback.textContent = "Authorization code copied.";
+            });
+          } else {
+            document.execCommand("copy");
+            feedback.textContent = "Authorization code copied.";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

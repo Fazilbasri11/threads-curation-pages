@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — ThreadCraft Curation Assistant</title>
+  <meta name="description" content="Privacy Policy for ThreadCraft Curation Assistant describing Meta Threads API data handling, AI draft processing, retention limits, and user deletion rights.">
+  <link rel="canonical" href="https://fazilbasri11.github.io/threads-curation-pages/privacy.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/favicon.png" alt="ThreadCraft Curation Assistant icon" width="36" height="36">
+        <span>ThreadCraft Curation Assistant</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="data-deletion.html">Data Deletion</a>
+        <a href="oauth-callback.html">OAuth Callback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="section-card prose">
+      <p class="hero-kicker">Legal &amp; Meta Platform Compliance</p>
+      <h1>Privacy Policy</h1>
+      <p>
+        <strong>Effective &amp; Last Updated:</strong> December 13, 2026<br>
+        <strong>Application:</strong> ThreadCraft Curation Assistant<br>
+        <strong>Operator:</strong> Fazil Basri (<code>@Fazilbasri11</code>)
+      </p>
+
+      <div class="callout" lang="id">
+        <p class="callout-title">Ringkasan Bahasa Indonesia</p>
+        <p>
+          <strong>ThreadCraft Curation Assistant</strong> hanya mengakses data API resmi Meta Threads yang diizinkan oleh pemilik akun (<code>threads_basic</code>, <code>threads_keyword_search</code>, <code>threads_manage_replies</code>, <code>threads_content_publish</code>) untuk mencari topik diskusi relevan, mengevaluasi keamanan, dan menyusun draf balasan yang ditinjau manusia sebelum terbit. Kami <strong>tidak menjual data</strong>, tidak memakai cookie pelacakan iklan, dan menyediakan penghapusan data penuh lewat halaman <a href="data-deletion.html">Data Deletion</a>.
+        </p>
+      </div>
+
+      <h2>1. Scope &amp; Application Purpose</h2>
+      <p>
+        This Privacy Policy explains how <strong>ThreadCraft Curation Assistant</strong> ("the App") collects, processes, stores, and deletes information obtained through the official <strong>Meta Threads API (v1.0)</strong> and user-initiated interactions via Telegram Bot curation commands. The App operates as a human-in-the-loop creator assistant and does not perform unauthorized scraping or automated bulk outreach.
+      </p>
+
+      <h2>2. Information We Access &amp; Process</h2>
+      <p>Depending on the permissions granted via Meta OAuth, the App accesses only the minimal fields required for discussion curation:</p>
+      <ul>
+        <li><strong>Authenticated Creator Profile:</strong> Threads numeric <code>user_id</code>, <code>username</code>, OAuth access token, and 24-hour publishing/reply quota limits via <code>GET /me</code> and <code>GET /{user_id}/threads_publishing_limit</code>.</li>
+        <li><strong>Public Discussion Metadata (<code>GET /keyword_search</code>):</strong> Public post fields strictly limited to <code>id</code>, <code>text</code>, <code>media_type</code>, <code>permalink</code>, <code>shortcode</code>, <code>timestamp</code>, <code>username</code>, <code>has_replies</code>, <code>is_quote_post</code>, <code>is_reply</code>, <code>topic_tag</code>, and <code>reply_audience</code>.</li>
+        <li><strong>Manual Curation Inputs:</strong> Post URLs and public text snippets explicitly pasted by the creator into the private Telegram bot for drafting replies.</li>
+        <li><strong>Operational State Records:</strong> Internal curation queue entries (<code>pending_approvals</code>), reply IDs (<code>comment1_id</code>, <code>comment2_id</code>), daily count metrics, and 7-day author cooldown timestamps stored in private state files to prevent duplicate or repetitive replies.</li>
+      </ul>
+
+      <h2>3. Purpose Limitation</h2>
+      <p>Accessed data is used exclusively to:</p>
+      <ol>
+        <li>Filter out sensitive, abusive, spam, or reply-restricted posts before generating any draft.</li>
+        <li>Match public discussion topics against the creator's configured product catalog and evaluate relevance.</li>
+        <li>Generate human-reviewed two-stage reply drafts that include transparent affiliate disclosure (<code>(link affiliate)</code>).</li>
+        <li>Deliver interactive approval cards (and official Meta Threads Web Intent links) to the creator's private Telegram bot.</li>
+        <li>Publish approved replies via Meta Threads API only when explicitly triggered by the creator, while enforcing rate limits and cooldown guardrails.</li>
+      </ol>
+
+      <h2>4. Third-Party AI &amp; Infrastructure Processing</h2>
+      <ul>
+        <li><strong>Google Gemini API:</strong> Public thread text snippets and topic tags are sent to Google Gemini API strictly for semantic product matching, draft generation, prompt-injection defense, and automated safety/quality judging. Third-party thread content is wrapped as untrusted data and is never used by the App for user profiling, cross-site tracking, or ad targeting.</li>
+        <li><strong>Telegram Bot API:</strong> Curation summaries, draft previews, and approval action buttons are transmitted solely to the authorized creator's configured private Telegram chat ID.</li>
+        <li><strong>GitHub Actions &amp; Private Repository Storage:</strong> Scheduled curation workflows run on GitHub Actions within a private repository.</li>
+      </ul>
+
+      <h2>5. Data Storage, Security &amp; Retention</h2>
+      <ul>
+        <li><strong>Credentials &amp; Tokens:</strong> Threads OAuth access tokens, Gemini API keys, and Telegram bot tokens are stored exclusively in encrypted <strong>GitHub Repository Secrets</strong> and masked automatically in CI logs.</li>
+        <li><strong>Curation Queue &amp; History Retention:</strong> Resolved queue entries in <code>pending_approvals</code> (approved, manually posted, or skipped) are automatically pruned after <strong>14 days</strong>. Daily quota counters are pruned after <strong>30 days</strong>.</li>
+        <li><strong>Diagnostic Run Logs:</strong> Ephemeral workflow run logs are retained as private GitHub Actions artifacts for <strong>14 days</strong> and automatically purged thereafter.</li>
+        <li><strong>Author Cooldown &amp; Deduplication Records:</strong> Minimal post IDs and lowercase public usernames are retained in private state solely to uphold anti-spam deduplication and the 7-day per-author cooldown rule until deleted upon request.</li>
+      </ul>
+
+      <h2>6. Zero Sale of Data &amp; Zero Tracking Cookies</h2>
+      <p>
+        We do <strong>not</strong> sell, rent, trade, or broker any Meta Threads platform data, user profile information, or derived analytics to third parties, data brokers, or advertisers. These public documentation pages contain <strong>zero tracking cookies</strong>, zero third-party analytics scripts, and zero advertising pixels.
+      </p>
+
+      <h2>7. User Rights, Revocation &amp; Data Deletion</h2>
+      <p>
+        You may revoke the App's permissions at any time from your Threads / Meta account settings, and you may request complete deletion of any operational records referencing your Threads account or username.
+      </p>
+      <p>
+        Please follow our <a href="data-deletion.html">User Data Deletion Instructions</a> or submit a request directly through our public issue tracker:
+        <a href="https://github.com/Fazilbasri11/threads-curation-pages/issues/new?title=User+Data+Deletion+Request&labels=data-deletion" target="_blank" rel="noopener noreferrer">Open a Data Deletion Issue</a>.
+      </p>
+
+      <h2>8. Changes &amp; Contact</h2>
+      <p>
+        Material updates to this Privacy Policy will be reflected on this page with an updated effective date. For privacy questions or complaints, please open an issue at
+        <a href="https://github.com/Fazilbasri11/threads-curation-pages/issues" target="_blank" rel="noopener noreferrer">github.com/Fazilbasri11/threads-curation-pages/issues</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ThreadCraft Curation Assistant &middot; Operated by Fazil Basri (<code>@Fazilbasri11</code>)</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="data-deletion.html">Data Deletion</a>
+        <a href="oauth-callback.html">OAuth Callback</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

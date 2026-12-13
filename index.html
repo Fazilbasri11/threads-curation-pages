@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThreadCraft Curation Assistant — Human-in-the-Loop Threads API Companion</title>
+  <meta name="description" content="ThreadCraft Curation Assistant helps Threads creators discover relevant public discussions, review AI-drafted replies with transparent affiliate disclosure, and publish only after explicit human approval.">
+  <link rel="canonical" href="https://fazilbasri11.github.io/threads-curation-pages/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/favicon.png" alt="ThreadCraft Curation Assistant icon" width="36" height="36">
+        <span>ThreadCraft Curation Assistant</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="data-deletion.html">Data Deletion</a>
+        <a href="oauth-callback.html">OAuth Callback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="hero-kicker">Official Threads API Integration</p>
+          <h1>Human-in-the-Loop Reply Curation for Threads Creators</h1>
+          <p class="lead">
+            <strong>ThreadCraft Curation Assistant</strong> helps an authenticated Threads creator discover relevant discussions via official Threads APIs, evaluate safety and context, draft transparent two-stage replies, and publish <strong>only after explicit human approval</strong> inside a private Telegram curation queue or via official Meta Threads Web Intents.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+            <a class="btn btn-secondary" href="data-deletion.html">Data Deletion Guide</a>
+            <a class="btn btn-secondary" href="terms.html">Terms of Service</a>
+          </div>
+        </div>
+        <img class="hero-icon-preview" src="assets/app-icon.png" alt="ThreadCraft Curation Assistant emblem" width="88" height="88">
+      </div>
+      <div class="meta-bar">
+        <span><strong>Operator:</strong> Fazil Basri (<code>@Fazilbasri11</code>)</span>
+        <span><strong>Platform:</strong> Meta Threads API <code>v1.0</code></span>
+        <span><strong>Last updated:</strong> December 13, 2026</span>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="workflow-heading">
+      <h2 id="workflow-heading">How the Curation Workflow Operates</h2>
+      <p style="color: var(--muted); margin: 0;">
+        Every step relies strictly on documented Meta Threads APIs and official Web Intents. The application performs zero scraping, maintains conservative daily caps, and never posts autonomously without human review.
+      </p>
+      <div class="steps-grid">
+        <article class="step-item">
+          <div class="step-num">1</div>
+          <h3>OAuth Authorization</h3>
+          <p>The creator authorizes their own Threads profile through Meta's official OAuth Authorization Window, granting scoped access stored in encrypted repository secrets.</p>
+        </article>
+        <article class="step-item">
+          <div class="step-num">2</div>
+          <h3>Topic &amp; Keyword Search</h3>
+          <p>Calls <code>GET /keyword_search</code> with a small rotating budget (up to 5 keywords per run) to surface fresh, open-reply discussions within the past 24 hours.</p>
+        </article>
+        <article class="step-item">
+          <div class="step-num">3</div>
+          <h3>Safety Filter, Anti-Injection &amp; AI Judge</h3>
+          <p>Filters out sensitive topics, spam accounts, and restricted replies; wraps third-party text as untrusted data; and validates quality via an independent AI Judge.</p>
+        </article>
+        <article class="step-item">
+          <div class="step-num">4</div>
+          <h3>Explicit Human Approval in Telegram</h3>
+          <p>Approved drafts are sent to the creator's private Telegram queue with a 1-tap official Web Intent button or an explicit <code>ACC &amp; Post via API</code> action.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="permissions-heading">
+      <h2 id="permissions-heading">Meta Threads API Permissions &amp; Safeguards</h2>
+      <p style="color: var(--muted); margin: 0;">
+        Below is the exact mapping of requested Threads permissions and the technical safeguards enforced by the system.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Permission Scope</th>
+              <th scope="col">Purpose in ThreadCraft</th>
+              <th scope="col">Data Minimized &amp; Safeguards</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>threads_basic</code></td>
+              <td>Verify the authenticated creator profile (<code>GET /me</code>) and read the creator's own recent posts.</td>
+              <td>Excludes own posts from outreach; checks publishing quota usage cleanly.</td>
+            </tr>
+            <tr>
+              <td><code>threads_keyword_search</code></td>
+              <td>Search public discussions matching creator-configured fitness and wellness topics (<code>GET /keyword_search</code>).</td>
+              <td>Budgeted to ~15 queries/day (official limit 2,200/24h). Sensitive topics and private accounts are excluded.</td>
+            </tr>
+            <tr>
+              <td><code>threads_manage_replies</code></td>
+              <td>Publish human-approved replies using <code>reply_to_id</code> after reviewing candidate context.</td>
+              <td>Enforces 1 reply per target author every 7 days and respects <code>reply_audience</code> controls.</td>
+            </tr>
+            <tr>
+              <td><code>threads_content_publish</code></td>
+              <td>Create and publish two-stage text containers via <code>POST /{user_id}/threads</code> and <code>threads_publish</code>.</td>
+              <td>Stage 1 contains zero links; Stage 2 requires explicit <code>(link affiliate)</code> disclosure; capped at &le; 9 threads/day.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">App Review &amp; Compliance Documents</h2>
+      <div class="resource-grid">
+        <a class="resource-link" href="privacy.html">
+          <strong>Privacy Policy</strong>
+          <span>Data collection, Gemini processing disclosure, retention schedule, and user rights.</span>
+        </a>
+        <a class="resource-link" href="terms.html">
+          <strong>Terms of Service</strong>
+          <span>Authorized use, Meta Platform compliance, and affiliate transparency rules.</span>
+        </a>
+        <a class="resource-link" href="data-deletion.html">
+          <strong>User Data Deletion Instructions</strong>
+          <span>Step-by-step instructions to revoke access and delete stored operational records.</span>
+        </a>
+        <a class="resource-link" href="oauth-callback.html">
+          <strong>OAuth Redirect Callback</strong>
+          <span>Static HTTPS authorization redirect page for Meta OAuth token exchange.</span>
+        </a>
+        <a class="resource-link" href="assets/app-icon.png" download="threadcraft-app-icon-1024.png">
+          <strong>App Icon (1024&times;1024 PNG)</strong>
+          <span>Original brand emblem compliant with Meta App Review icon guidelines (&lt; 5 MB).</span>
+        </a>
+        <a class="resource-link" href="https://github.com/Fazilbasri11/threads-curation-pages/issues/new?title=Privacy+or+Support+Inquiry" target="_blank" rel="noopener noreferrer">
+          <strong>Contact Operator (GitHub Issues)</strong>
+          <span>Public issue tracker for privacy, support, or data deletion inquiries.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-card" lang="id" aria-labelledby="id-overview-heading">
+      <h2 id="id-overview-heading">Ringkasan Bahasa Indonesia</h2>
+      <p style="color: var(--muted); margin: 0;">
+        <strong>ThreadCraft Curation Assistant</strong> adalah asisten kurasi komentar untuk kreator Threads berbasis <strong>Human-in-the-Loop</strong>. Aplikasi menggunakan API resmi Meta Threads untuk mencari diskusi relevan, menyaring topik sensitif maupun spam, menyusun draf balasan 2 tahap dengan pengungkapan transparan <code>(link affiliate)</code>, lalu mengirimkan kartu kurasi ke Telegram agar kreator dapat meninjau dan menyetujui balasan secara eksplisit sebelum dipublikasikan.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ThreadCraft Curation Assistant &middot; Operated by Fazil Basri (<code>@Fazilbasri11</code>)</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="data-deletion.html">Data Deletion</a>
+        <a href="oauth-callback.html">OAuth Callback</a>
+        <a href="https://github.com/Fazilbasri11/threads-curation-pages/issues" target="_blank" rel="noopener noreferrer">Support &amp; Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

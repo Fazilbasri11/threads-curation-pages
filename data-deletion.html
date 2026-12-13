@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Data Deletion Instructions — ThreadCraft Curation Assistant</title>
+  <meta name="description" content="Step-by-step instructions to revoke ThreadCraft Curation Assistant access and request complete deletion of stored operational records.">
+  <link rel="canonical" href="https://fazilbasri11.github.io/threads-curation-pages/data-deletion.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/favicon.png" alt="ThreadCraft Curation Assistant icon" width="36" height="36">
+        <span>ThreadCraft Curation Assistant</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="data-deletion.html" aria-current="page">Data Deletion</a>
+        <a href="oauth-callback.html">OAuth Callback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="section-card prose">
+      <p class="hero-kicker">User Control &amp; Meta Compliance</p>
+      <h1>User Data Deletion Instructions</h1>
+      <p>
+        <strong>Last Updated:</strong> December 13, 2026 &middot; <strong>Application:</strong> ThreadCraft Curation Assistant
+      </p>
+
+      <div id="deletion-status-box" class="callout success" style="display: none;">
+        <p class="callout-title">Deletion Callback Reference Received</p>
+        <p>
+          Confirmation Code: <code id="deletion-code-value"></code><br>
+          Your automated Meta data deletion request has been logged for processing within 48 hours (maximum 7 calendar days).
+        </p>
+      </div>
+
+      <p>
+        <strong>ThreadCraft Curation Assistant</strong> stores minimal operational state and encrypted OAuth credentials. You can revoke permissions and request complete removal of any records associated with your Threads account at any time by following the two steps below.
+      </p>
+
+      <h2>Step 1: Revoke OAuth Access on Threads / Meta</h2>
+      <ol>
+        <li>Open the <strong>Threads</strong> app (or <a href="https://www.threads.com" target="_blank" rel="noopener noreferrer">threads.com</a>) and navigate to <strong>Settings &rarr; Account &rarr; Website Permissions</strong> (or Meta Accounts Center &rarr; <strong>Apps and Websites</strong>).</li>
+        <li>Locate <strong>ThreadCraft Curation Assistant</strong> under active apps.</li>
+        <li>Select <strong>Remove</strong> to immediately invalidate OAuth access tokens issued for your account.</li>
+      </ol>
+
+      <h2>Step 2: Submit a Data Deletion Request</h2>
+      <p>
+        To purge all stored operational records from our private repository state, submit a deletion ticket using our dedicated GitHub Issues link:
+      </p>
+      <p>
+        <a class="btn btn-accent" href="https://github.com/Fazilbasri11/threads-curation-pages/issues/new?title=User+Data+Deletion+Request&labels=data-deletion" target="_blank" rel="noopener noreferrer">Request Data Deletion via GitHub Issues</a>
+      </p>
+      <p>
+        Include only your public Threads <code>@username</code> (or confirmation code if applicable) and state that you want your data removed.
+      </p>
+
+      <div class="callout">
+        <p class="callout-title">Security Warning — Never Share Secrets</p>
+        <p>
+          Never post passwords, OAuth access tokens, App Secrets, or private keys in a public GitHub issue. Only your public Threads <code>@username</code> is needed to locate and purge your records.
+        </p>
+      </div>
+
+      <h2>Data Removed Upon Request</h2>
+      <p>Upon verification, the operator permanently deletes all matching records across:</p>
+      <ul>
+        <li><strong>OAuth Credentials:</strong> Any stored <code>THREADS_ACCESS_TOKEN</code> and <code>THREADS_USER_ID</code> repository secrets associated with your account.</li>
+        <li><strong>Operational Reply History:</strong> Matching entries in <code>commented_threads</code> (thread IDs, reply IDs, timestamps, and drafted text).</li>
+        <li><strong>Curation Queue:</strong> Any queued items in <code>pending_approvals</code> and active Telegram session pointers (<code>telegram_pending</code>).</li>
+        <li><strong>Cooldown Index:</strong> Matching username entries in <code>author_last_commented</code>.</li>
+      </ul>
+
+      <h2>Processing Timeframe (SLA)</h2>
+      <p>
+        All deletion requests are processed and confirmed directly on the ticket within <strong>7 calendar days</strong> (typically within <strong>48 hours</strong>). Ephemeral GitHub Actions workflow artifacts also expire automatically after 14 days.
+      </p>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 28px 0;">
+
+      <div lang="id">
+        <h2>Panduan Bahasa Indonesia</h2>
+        <ol>
+          <li><strong>Cabut izin OAuth di Threads:</strong> Buka <em>Settings &rarr; Account &rarr; Website Permissions</em> (atau Meta Accounts Center &rarr; <em>Apps and Websites</em>), lalu hapus <strong>ThreadCraft Curation Assistant</strong>.</li>
+          <li><strong>Ajukan penghapusan record:</strong> Klik tombol <strong>Request Data Deletion via GitHub Issues</strong> di atas dan tuliskan <code>@username</code> publik Threads kamu (jangan pernah menuliskan password atau access token).</li>
+          <li><strong>Batas waktu proses:</strong> Seluruh token, riwayat komentar (<code>commented_threads</code>), antrean kurasi (<code>pending_approvals</code>), dan cooldown username akan dihapus permanen maksimal dalam <strong>7 hari kalender</strong> (umumnya &le; 48 jam).</li>
+        </ol>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ThreadCraft Curation Assistant &middot; Operated by Fazil Basri (<code>@Fazilbasri11</code>)</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="oauth-callback.html">OAuth Callback</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = (params.get("code") || "").trim();
+      if (code) {
+        var box = document.getElementById("deletion-status-box");
+        var codeEl = document.getElementById("deletion-code-value");
+        if (box && codeEl) {
+          codeEl.textContent = code;
+          box.style.display = "block";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
